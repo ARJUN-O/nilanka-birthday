@@ -28,8 +28,8 @@ To enable an optional RSVP button (WhatsApp or Google Form), set `rsvp.enabled` 
 ## Updating or Replacing Photos
 1. Drop your photos into `public/photos/` (currently `photo-01.jpg` through `photo-15.jpg`).
 2. Update the `src` filenames, captions, or `focus` crop positions inside `src/config/invitation.js`:
-   - `photo-01` is featured in the hero arch.
-   - `photo-02` to `photo-15` fill the masonry gallery chronologically.
+   - `photo-12` is featured in the hero arch.
+   - The remaining 14 photos fill the masonry gallery chronologically.
    - Clicking any photo opens the full-screen lightbox across all 15 photos.
 3. `og-preview.png` in `public/` is used for WhatsApp link previews.
 

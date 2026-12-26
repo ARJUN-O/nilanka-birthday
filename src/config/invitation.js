@@ -78,11 +78,11 @@ export const invitation = {
   gallerySubtitle: 'From tiny newborn days to turning one — tap any photo to view.',
   photos: [
     {
-      src: './photos/photo-01.jpg',
-      alt: 'Nilanka smiling warmly in a blush pink dress',
+      src: './photos/photo-12.jpg',
+      alt: 'Nilanka wearing white and gold kasavu mundu with jasmine flower garland',
       caption: 'Our Little Star',
       aspect: 'portrait',
-      focus: 'center 32%',
+      focus: 'center 14%',
     },
     {
       src: './photos/photo-02.jpg',
@@ -134,6 +134,13 @@ export const invitation = {
       focus: 'center 45%',
     },
     {
+      src: './photos/photo-01.jpg',
+      alt: 'Nilanka smiling warmly in a blush pink dress',
+      caption: 'Pure Joy',
+      aspect: 'portrait',
+      focus: 'center 32%',
+    },
+    {
       src: './photos/photo-09.jpg',
       alt: 'Nilanka in a rainbow romper with matching bow headband and booties',
       caption: 'Rainbow Joy',
@@ -153,13 +160,6 @@ export const invitation = {
       caption: 'Giggle Time',
       aspect: 'portrait',
       focus: 'center 52%',
-    },
-    {
-      src: './photos/photo-12.jpg',
-      alt: 'Nilanka wearing white and gold kasavu mundu with jasmine flower garland',
-      caption: 'Little Angel',
-      aspect: 'portrait',
-      focus: 'center 22%',
     },
     {
       src: './photos/photo-13.jpg',
