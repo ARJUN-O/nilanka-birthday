@@ -4,11 +4,11 @@ A minimalist, modern React + Vite birthday invitation in a soft **peach & lavend
 
 ## Event Details Included
 - **Name:** Nilanka (1st Birthday)
-- **Date & Time:** Sunday, 3rd January 2027 · Around 6:00 PM – 6:30 PM (IST)
+- **Date & Time:** Sunday, 3rd January 2027 · 6:00 PM – 10:00 PM (IST) · Cake cutting around 6:30 PM
 - **Venue:** Canali Riverside Restaurant, Kallampara
 - **Directions:** [Google Maps link](https://maps.app.goo.gl/9rWFvBtCi1QtmGUUA)
-- **Family:** Daughter of Arjun & Abhirnami · Best compliments from Aswin & Abhishek
-- **Features:** Live countdown, auto-playing soft music-box theme music (or swap in your own `.mp3`), Google Maps directions, Google Calendar + `.ics` download, 23-photo masonry gallery with swipeable lightbox, confetti wish burst, and one-tap share/copy link.
+- **Family:** Daughter of Arjun & Abhirami · Best compliments from Aswin & Abhishek
+- **Features:** Live countdown, auto-playing soft music-box theme music (`public/music/theme.m4a`), Google Maps directions, Google Calendar + `.ics` download, 23-photo masonry gallery with swipeable lightbox, confetti wish burst, and one-tap share/copy link.
 
 ## Quick Local Run
 ```bash

@@ -17,12 +17,12 @@ export const invitation = {
   // Date & time (used for countdown & calendar links)
   // +05:30 is India Standard Time (IST)
   eventStartISO: '2027-01-03T18:00:00+05:30',
-  eventEndISO: '2027-01-03T20:30:00+05:30',
+  eventEndISO: '2027-01-03T22:00:00+05:30',
   dateDisplay: 'Sunday, 3rd January 2027',
   shortDate: '3 Jan 2027',
   dayDisplay: 'Sunday',
-  timeDisplay: 'Around 6:00 PM – 6:30 PM',
-  timeNote: 'Evening celebration onwards',
+  timeDisplay: '6:00 PM – 10:00 PM',
+  timeNote: 'Cake cutting around 6:30 PM',
 
   // Venue
   venue: {
@@ -36,7 +36,7 @@ export const invitation = {
   family: [
     {
       label: 'Daughter of',
-      names: 'Arjun & Abhirnami',
+      names: 'Arjun & Abhirami',
     },
   ],
   bestCompliments: {
@@ -50,17 +50,16 @@ export const invitation = {
   closingNote: '',
   share: {
     title: 'Nilanka Turns One — 1st Birthday Invitation',
-    text: 'Join us to celebrate Nilanka’s 1st birthday on Sunday, 3rd January 2027 at 6:00 PM at Canali Riverside Restaurant, Kallampara.',
+    text: 'Join us to celebrate Nilanka’s 1st birthday on Sunday, 3rd January 2027, 6:00 PM – 10:00 PM (cake cutting around 6:30 PM) at Canali Riverside Restaurant, Kallampara.',
   },
 
-  // Theme music (built-in soft music-box melody; zero extra files needed!)
-  // To use your own song instead, drop an .mp3 into /public/music/ and set:
-  // audioUrl: './music/theme.mp3'
+  // Theme music (auto-plays on load; if blocked by browser, starts on first tap!)
+  // Replace public/music/theme.m4a with any .mp3/.m4a to change the song.
   music: {
     enabled: true,
     autoplay: true,
     label: 'Theme Music',
-    audioUrl: '',
+    audioUrl: './music/theme.m4a',
   },
 
   // Optional RSVP button (set enabled: true and fill in your link/number when ready)

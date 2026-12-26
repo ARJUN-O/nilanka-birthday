@@ -148,7 +148,8 @@ export default function App() {
 
               <div className="hero-chips">
                 <span className="chip">{invitation.shortDate}</span>
-                <span className="chip">{invitation.timeDisplay.replace('Around ', '')}</span>
+                <span className="chip">{invitation.timeDisplay}</span>
+                <span className="chip">{invitation.timeNote}</span>
                 <span className="chip">{invitation.venue.location}</span>
               </div>
 
@@ -378,7 +379,6 @@ export default function App() {
                   </div>
                   <div className="gallery-meta">
                     <span className="gallery-caption">{photo.caption}</span>
-                    <span className="gallery-tag">{photo.tag}</span>
                   </div>
                 </button>
               );

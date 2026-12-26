@@ -1,166 +1,156 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { createMusicBoxPlayer } from '../utils/musicBox';
+import { useEffect, useRef, useState } from 'react';
 import { MusicIcon } from './Icons';
 
 export default function MusicToggle({ config }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const playerRef = useRef(null);
+  const [waitingForTap, setWaitingForTap] = useState(false);
   const audioRef = useRef(null);
   const btnRef = useRef(null);
   const pausedByUserRef = useRef(false);
-  const isPlayingRef = useRef(false);
-
-  const hasCustomFile = Boolean(config?.audioUrl);
-  const shouldAutoplay = config?.autoplay !== false;
 
   useEffect(() => {
-    isPlayingRef.current = isPlaying;
-  }, [isPlaying]);
+    if (!config?.enabled || !config?.audioUrl) return undefined;
 
-  const tryStart = useCallback(async () => {
-    if (pausedByUserRef.current || isPlayingRef.current) return true;
+    const audio = audioRef.current;
+    if (!audio) return undefined;
 
-    if (hasCustomFile && audioRef.current) {
-      try {
-        await audioRef.current.play();
-        setIsPlaying(true);
-        return true;
-      } catch {
-        return false;
-      }
-    }
+    audio.volume = 0.72;
+    let active = true;
 
-    const player = playerRef.current;
-    if (!player) return false;
-
-    const started = await player.start();
-    if (started) {
+    const handlePlay = () => {
+      if (!active) return;
       setIsPlaying(true);
-    }
-    return started;
-  }, [hasCustomFile]);
+      setWaitingForTap(false);
+    };
 
-  useEffect(() => {
-    if (!config?.enabled) return undefined;
+    const handlePause = () => {
+      if (!active) return;
+      setIsPlaying(false);
+    };
 
-    if (hasCustomFile) {
-      const audio = new Audio(config.audioUrl);
-      audio.loop = true;
-      audio.volume = 0.55;
-      audioRef.current = audio;
-    } else {
-      playerRef.current = createMusicBoxPlayer();
-    }
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
 
-    let cancelled = false;
     const interactionEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
 
-    const removeInteractionListeners = () => {
+    const removeListeners = () => {
       interactionEvents.forEach((evt) =>
-        window.removeEventListener(evt, handleFirstInteraction, true)
+        window.removeEventListener(evt, unlockAndPlay, true)
       );
     };
 
-    const handleFirstInteraction = async (event) => {
-      if (cancelled || pausedByUserRef.current || isPlayingRef.current) {
-        removeInteractionListeners();
+    // Called synchronously inside a user gesture so Safari / iOS / Chrome allow playback immediately
+    const unlockAndPlay = (event) => {
+      if (!active || pausedByUserRef.current || !audio.paused) {
+        removeListeners();
         return;
       }
-      // Let the toggle button handle its own click without double-triggering
       if (btnRef.current && btnRef.current.contains(event.target)) {
         return;
       }
-      const started = await tryStart();
-      if (started) {
-        removeInteractionListeners();
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            removeListeners();
+          })
+          .catch(() => {
+            // Keep listeners active until a gesture succeeds
+          });
       }
     };
 
-    if (shouldAutoplay) {
-      tryStart().then((started) => {
-        if (!cancelled && !started && !pausedByUserRef.current) {
-          interactionEvents.forEach((evt) =>
-            window.addEventListener(evt, handleFirstInteraction, {
-              capture: true,
-              passive: true,
-            })
-          );
-        }
-      });
+    if (config.autoplay !== false) {
+      const attempt = audio.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt
+          .then(() => {
+            if (!active) return;
+            setIsPlaying(true);
+            setWaitingForTap(false);
+          })
+          .catch(() => {
+            if (!active) return;
+            setWaitingForTap(true);
+            interactionEvents.forEach((evt) =>
+              window.addEventListener(evt, unlockAndPlay, {
+                capture: true,
+                passive: true,
+              })
+            );
+          });
+      }
     }
 
     return () => {
-      cancelled = true;
-      removeInteractionListeners();
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      if (playerRef.current) {
-        playerRef.current.destroy();
-        playerRef.current = null;
-      }
+      active = false;
+      removeListeners();
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      audio.pause();
     };
-  }, [config?.enabled, config?.audioUrl, hasCustomFile, shouldAutoplay, tryStart]);
+  }, [config?.enabled, config?.audioUrl, config?.autoplay]);
 
-  if (!config?.enabled) return null;
+  if (!config?.enabled || !config?.audioUrl) return null;
 
-  const toggle = async () => {
-    if (hasCustomFile && audioRef.current) {
-      if (isPlaying) {
-        pausedByUserRef.current = true;
-        audioRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        pausedByUserRef.current = false;
-        try {
-          await audioRef.current.play();
-          setIsPlaying(true);
-        } catch {
-          setIsPlaying(false);
-        }
-      }
+  const toggle = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      pausedByUserRef.current = true;
+      audio.pause();
+      setIsPlaying(false);
+      setWaitingForTap(false);
       return;
     }
 
-    const player = playerRef.current;
-    if (!player) return;
-
-    if (isPlaying) {
-      pausedByUserRef.current = true;
-      player.stop();
-      setIsPlaying(false);
-    } else {
-      pausedByUserRef.current = false;
-      const started = await player.start();
-      setIsPlaying(started);
+    pausedByUserRef.current = false;
+    const attempt = audio.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => {
+        setIsPlaying(false);
+      });
     }
   };
 
   return (
-    <button
-      ref={btnRef}
-      type="button"
-      className={`music-toggle ${isPlaying ? 'is-playing' : ''}`}
-      onClick={toggle}
-      aria-pressed={isPlaying}
-      aria-label={isPlaying ? 'Pause theme music' : 'Play theme music'}
-      title={isPlaying ? 'Pause music' : 'Play gentle birthday music'}
-    >
-      <span className="music-toggle-icon" aria-hidden="true">
-        {isPlaying ? (
-          <span className="eq-bars">
-            <span />
-            <span />
-            <span />
-          </span>
-        ) : (
-          <MusicIcon size={16} />
-        )}
-      </span>
-      <span className="music-toggle-label">
-        {isPlaying ? 'Playing' : config.label || 'Play Music'}
-      </span>
-    </button>
+    <>
+      <audio
+        ref={audioRef}
+        src={config.audioUrl}
+        loop
+        preload="auto"
+        playsInline
+      />
+      <button
+        ref={btnRef}
+        type="button"
+        className={`music-toggle ${isPlaying ? 'is-playing' : ''} ${waitingForTap ? 'needs-tap' : ''}`}
+        onClick={toggle}
+        aria-pressed={isPlaying}
+        aria-label={isPlaying ? 'Pause theme music' : 'Play theme music'}
+        title={isPlaying ? 'Pause music' : 'Play gentle birthday music'}
+      >
+        <span className="music-toggle-icon" aria-hidden="true">
+          {isPlaying ? (
+            <span className="eq-bars">
+              <span />
+              <span />
+              <span />
+            </span>
+          ) : (
+            <MusicIcon size={16} />
+          )}
+        </span>
+        <span className="music-toggle-label">
+          {isPlaying
+            ? 'Playing'
+            : waitingForTap
+              ? 'Tap for Music'
+              : config.label || 'Play Music'}
+        </span>
+      </button>
+    </>
   );
 }
