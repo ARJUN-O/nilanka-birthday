@@ -8,7 +8,7 @@ A minimalist, modern React + Vite birthday invitation in a soft **peach & lavend
 - **Venue:** Canali Riverside Restaurant, Kallampara
 - **Directions:** [Google Maps link](https://maps.app.goo.gl/9rWFvBtCi1QtmGUUA)
 - **Family:** Daughter of Arjun & Abhirami · Best compliments from Aswin & Abhishek
-- **Features:** Live countdown, auto-playing soft music-box theme music (`public/music/theme.m4a`), Google Maps directions, Google Calendar + `.ics` download, 23-photo masonry gallery with swipeable lightbox, confetti wish burst, and one-tap share/copy link.
+- **Features:** Live countdown, auto-playing soft music-box theme music (`public/music/theme.m4a`), Google Maps directions, Google Calendar + `.ics` download, 15-photo masonry gallery with swipeable lightbox, confetti wish burst, and one-tap share/copy link.
 
 ## Quick Local Run
 ```bash
@@ -26,11 +26,11 @@ src/config/invitation.js
 To enable an optional RSVP button (WhatsApp or Google Form), set `rsvp.enabled` to `true` and paste your link in `rsvp.url`.
 
 ## Updating or Replacing Photos
-1. Drop your photos into `public/photos/` (currently `photo-01.jpg` through `photo-23.jpg`).
+1. Drop your photos into `public/photos/` (currently `photo-01.jpg` through `photo-15.jpg`).
 2. Update the `src` filenames, captions, or `focus` crop positions inside `src/config/invitation.js`:
    - `photo-01` is featured in the hero arch.
-   - `photo-02` to `photo-23` fill the masonry gallery chronologically.
-   - Clicking any photo opens the full-screen lightbox across all 23 photos.
+   - `photo-02` to `photo-15` fill the masonry gallery chronologically.
+   - Clicking any photo opens the full-screen lightbox across all 15 photos.
 3. `og-preview.png` in `public/` is used for WhatsApp link previews.
 
 ## Hosting Free on GitHub Pages
